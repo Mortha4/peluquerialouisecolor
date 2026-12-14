@@ -1,0 +1,956 @@
+/*
+ Theme Name: Bucles Child Theme
+ Theme URI: http://bucles.com.ar
+ Author: Christian Romero
+ Author URI: http://bucles.com.ar
+ Description: Copyright @ Bucles Peluqueria
+ Version: 1.1.0
+
+ Template: bucles
+ */
+
+/* ==========================================================================
+   BUCLES · HOME 2026 — v2.8 · 10/11/2026
+   Fuente: repo wp/bucles-child/style.css (todo lo de abajo del encabezado del tema).
+   Se carga SÓLO en la portada (functions.php, bloque «HOME 2026»).
+   Peluquería boutique, minimalista: base oscura + blanco, y el fucsia de Bucles
+   como único acento. El HTML vive en los widgets de la página 2446 (clases bclh-*).
+   Regla de oro: el tema padre pone mayúsculas, tracking, guiones y márgenes con
+   !important; acá se pisa todo eso a propósito. No sacar los !important.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+.bclh{
+  --ink:#1d1d1f; --dark:#1c1e22; --black:#141518; --gray:#f5f5f7; --line:#e3e3e8;
+  --mute:#6e6e73; --fx:#ef2a7a; --fx-press:#d81b6a; --fx-ink:#ef2a7a; --fx-soft:#fdeaf1;
+  --sk-a:#ececf0; --sk-b:#f7f7f9; --r:18px; --r-sm:12px; --wrap:1240px;
+  font-family:Montserrat,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px; line-height:1.5; color:var(--ink); text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.bclh,.bclh *,.bclh *::before,.bclh *::after{box-sizing:border-box}
+
+/* ---------- Que el tema no primeree ---------- */
+body .bclh,body .bclh *{-webkit-hyphens:none!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important}
+body .bclh :is(h1,h2,h3,h4,p,ul,ol,li,figure,strong,b,span,a,button,label){text-transform:none!important;letter-spacing:0!important}
+body .bclh :is(h1,h2,h3,h4,p,ul,ol,li,figure){margin:0!important;padding:0!important;list-style:none!important;background:none}
+body .bclh a{text-decoration:none!important;cursor:pointer}
+body .bclh img{max-width:none;margin:0!important;height:auto}
+body .bclh :is(h1,h2,h3,h4){font-family:inherit!important}
+body .bclh :focus-visible{outline:2px solid var(--fx);outline-offset:3px;border-radius:6px}
+/* Filas de SiteOrigin de la portada: el espacio lo maneja cada sección */
+body.home .panel-layout>.panel-grid{margin-bottom:0!important}
+body.home .panel-layout>.panel-grid>.panel-row-style>.panel-grid-cell,
+body.home .panel-layout>.panel-grid>.panel-grid-cell{margin-bottom:0!important}
+body.home .panel-layout .so-panel{margin-bottom:0!important}
+
+/* ---------- Piezas comunes ---------- */
+.bclh-band{width:100%}
+.bclh-band--gray{background:var(--gray)}
+.bclh-band--dark{background:var(--dark);color:#fff}
+.bclh-sec{width:100%;max-width:var(--wrap);margin:0 auto;padding:88px 24px}
+.bclh-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:36px}
+.bclh-head__txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+body .bclh .bclh-h2{font-size:34px!important;line-height:1.15!important;font-weight:300!important;letter-spacing:-.02em!important;color:var(--ink)!important;text-align:left!important}
+body .bclh .bclh-h2 strong{font-weight:700!important;letter-spacing:-.02em!important;color:inherit}
+body .bclh .bclh-lead{font-size:16px!important;line-height:1.5!important;font-weight:400;color:var(--mute)!important;text-align:left!important}
+body .bclh .bclh-more{flex:none;font-size:14px;line-height:1.4;font-weight:600;color:var(--fx-ink)!important}
+body .bclh .bclh-more:hover{color:var(--fx-press)!important;text-decoration:underline!important}
+body .bclh-band--dark .bclh-h2{color:#fff!important}
+body .bclh-band--dark .bclh-lead{color:#d2d3d8!important}
+.bclh-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:980px;border:1px solid var(--fx);background:var(--fx);color:#fff!important;font-family:inherit;font-size:15px;line-height:1;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.bclh-btn:hover{background:var(--fx-press);border-color:var(--fx-press);color:#fff!important}
+.bclh-btn--line{background:transparent;border-color:var(--ink);color:var(--ink)!important}
+.bclh-btn--line:hover{background:var(--ink);border-color:var(--ink);color:#fff!important}
+.bclh-btn--white{background:#fff;border-color:#fff;color:var(--ink)!important}
+.bclh-btn--white:hover{background:#e9e9ee;border-color:#e9e9ee;color:var(--ink)!important}
+.bclh-btn--ghost{background:transparent;border-color:rgba(255,255,255,.85);color:#fff!important}
+.bclh-btn--ghost:hover{background:#fff;border-color:#fff;color:var(--ink)!important}
+
+/* ---------- Skeleton: cada recurso deja su silueta mientras carga ---------- */
+@keyframes bclh-sk{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.bclh-sk,
+.bclh-prods li.product .bclh-pimg,
+.bclh-prods li.product a.woocommerce-LoopProduct-link>div,
+.bclh-ig #sb_instagram .sbi_photo{
+  background-color:var(--sk-a);
+  background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 65%);
+  background-size:220% 100%;background-repeat:no-repeat;
+  animation:bclh-sk 1.5s linear infinite;
+}
+.bclh-band--dark .bclh-sk{background-color:#2a2d33;background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.09) 50%,rgba(255,255,255,0) 65%)}
+/* Con JS: la imagen entra con un fundido y la silueta se apaga */
+.bclh-js .bclh img:not(.bclh-hero__img){opacity:0;transition:opacity .35s ease}
+.bclh-js .bclh img.bclh-in{opacity:1}
+.bclh-sk:has(>img.bclh-in),
+.bclh-prods li.product a.woocommerce-LoopProduct-link>div:has(img.bclh-in){animation:none;background-image:none}
+.bclh-prods li.product a.woocommerce-LoopProduct-link>img:not(.bclh-in){opacity:1!important;color:transparent}
+/* Bookly diferido: en lugar de «Cargando reserva…», la silueta del primer paso */
+.bclh .bcl-bookly-lazy:has(.bcl-bookly-cargando){
+  position:relative;min-height:214px;border-radius:var(--r-sm);
+  background:
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 0/62% 14px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 46px/18.4% 92px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 25% 46px/18.4% 92px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 50% 46px/18.4% 92px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 75% 46px/18.4% 92px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 100% 46px/18.4% 92px no-repeat,
+    linear-gradient(var(--line),var(--line)) 0 160px/100% 1px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 100% 172px/132px 42px no-repeat;
+  animation:bclh-pulse 1.4s ease-in-out infinite;
+}
+.bclh .bcl-bookly-lazy:has(.bcl-bookly-cargando) .bcl-bookly-cargando{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes bclh-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){
+  .bclh-sk,.bclh-prods li.product a.woocommerce-LoopProduct-link>div,.bclh-ig #sb_instagram .sbi_photo,.bclh .bcl-bookly-lazy{animation:none!important}
+  .bclh-js .bclh img{transition:none!important}
+  .bclh *{scroll-behavior:auto!important}
+}
+
+/* ---------- 1. Hero ---------- */
+.bclh-hero{position:relative;display:flex;flex-direction:column;min-height:720px;background:var(--black);color:#fff;overflow:hidden}
+body .bclh .bclh-hero__img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:50% 42%;border-radius:0!important}
+.bclh-hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:linear-gradient(90deg,rgba(14,15,18,.93) 0%,rgba(14,15,18,.72) 45%,rgba(14,15,18,.3) 100%)}
+.bclh-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:280px;z-index:1;background:linear-gradient(180deg,rgba(14,15,18,0) 0%,rgba(14,15,18,.94) 100%)}
+.bclh-wrap{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin:0 auto;padding-left:24px;padding-right:24px}
+.bclh-hero__main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding-top:150px;padding-bottom:40px}
+body .bclh .bclh-h1{max-width:820px;font-size:clamp(46px,6vw,88px)!important;line-height:1!important;font-weight:300!important;letter-spacing:-.03em!important;color:#fff!important;text-align:left!important}
+body .bclh .bclh-h1 strong{display:block;font-weight:700!important;letter-spacing:-.03em!important;color:#fff}
+body .bclh .bclh-eyebrow{display:block;margin-bottom:22px;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0!important;color:#ff8dba}
+body .bclh .bclh-sub{max-width:520px;font-size:19px!important;line-height:1.5!important;font-weight:400;color:#e3e4e7!important}
+.bclh-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.bclh-hero .bclh-btn{min-height:60px;padding:0 36px;font-size:18px;font-weight:700}
+.bclh-hero .bclh-btn--ghost{font-size:16px;font-weight:600;padding:0 30px}
+body .bclh .bclh-note{display:flex;align-items:center;gap:8px;font-size:13px!important;line-height:1.4!important;color:#d5d6d9!important}
+.bclh-note i{font-size:15px;color:#ff8dba}
+.bclh-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:28px}
+.bclh-tile{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:rgba(14,15,18,.72);border:1px solid rgba(255,255,255,.24);color:#fff!important;transition:border-color .2s,background .2s}
+.bclh-tile:hover{border-color:#ff8dba;background:rgba(14,15,18,.9);color:#fff!important}
+.bclh-tile__tag{font-size:12px;line-height:1.4;font-weight:600;color:#ff8dba}
+body .bclh .bclh-tile__name{font-size:17px;line-height:1.3;font-weight:700!important;color:#fff}
+.bclh-tile__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;line-height:1.5;color:#d5d6d9}
+.bclh-tile__price ins{order:1;background:none!important;text-decoration:none!important;color:#fff}
+.bclh-tile__price del{order:2;opacity:1!important;color:#c3c5ca;font-size:13px}
+body .bclh .bclh-tile__price span.woocommerce-Price-amount.amount{display:inline!important;margin:0!important;padding:0!important;font-size:20px;line-height:1.2;font-weight:700;color:#fff}
+body .bclh span.woocommerce-Price-amount.amount bdi{margin:0!important}
+body .bclh .bclh-tile__price del span.woocommerce-Price-amount.amount{font-size:13px;font-weight:400;color:#c3c5ca}
+
+/* ---------- 2. Huincha Gift Card ---------- */
+.bclh-gift{background:var(--fx-soft);color:var(--ink)}
+body .bclh .bclh-gift__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;min-height:56px;padding-top:10px;padding-bottom:10px;font-size:14px;line-height:1.4;color:var(--ink)!important}
+.bclh-gift__in:hover .bclh-gift__go{text-decoration:underline}
+.bclh-gift i{font-size:19px;color:var(--fx-ink)}
+body .bclh .bclh-gift strong{font-weight:700!important}
+.bclh-gift__go{font-weight:700;color:var(--fx-ink);white-space:nowrap}
+.bclh-show-m{display:none}
+
+/* ---------- 3. Datos útiles ---------- */
+.bclh-ben{border-bottom:1px solid var(--line)}
+.bclh-ben .bclh-sec{padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.bclh-ben__it{display:flex;align-items:center;gap:14px;min-width:0}
+.bclh-ben__ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--fx-soft);color:var(--fx-ink);display:flex;align-items:center;justify-content:center;font-size:20px}
+.bclh-ben__tx{display:flex;flex-direction:column;min-width:0}
+body .bclh .bclh-ben__tx strong{font-size:15px;line-height:1.35;font-weight:700!important;color:var(--ink)}
+.bclh-ben__tx span{font-size:13px;line-height:1.4;color:var(--mute)}
+body .bclh .bclh-ben__tx a{font-weight:600;color:var(--fx-ink)!important}
+body .bclh .bclh-ben__tx a:hover{text-decoration:underline!important}
+
+/* ---------- 4. Categorías ---------- */
+.bclh-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.bclh-cat{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;color:#fff!important}
+body .bclh .bclh-cat img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;transition:transform .6s ease,opacity .35s ease}
+.bclh-cat:hover img{transform:scale(1.04)}
+.bclh-cat__name{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:64px 20px 18px;background:linear-gradient(180deg,rgba(14,15,18,0) 0%,rgba(14,15,18,.88) 70%);font-size:19px;line-height:1.2;font-weight:700;color:#fff}
+
+/* ---------- 5. Los más reservados (lista de Woo, en una fila que se desliza) ---------- */
+.bclh-prods{position:relative}
+.bclh-nav{display:flex;align-items:center;gap:18px}
+.bclh-arrows{display:flex;gap:8px}
+body .bclh .bclh-arrow{flex:none;width:44px;min-width:44px;height:44px;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid #c7c7cc!important;background:#fff!important;color:var(--ink)!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+body .bclh .bclh-arrow:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+body .bclh .bclh-arrow svg{flex:none;width:18px!important;height:18px!important}
+body .bclh .bclh-prods .woocommerce{margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+body .bclh .bclh-prods ul.products{display:flex!important;flex-wrap:nowrap!important;gap:20px;width:auto!important;margin:0 -24px!important;padding:4px 24px 18px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;float:none!important}
+body .bclh .bclh-prods ul.products::-webkit-scrollbar{display:none}
+body .bclh .bclh-prods ul.products::before,body .bclh .bclh-prods ul.products::after{display:none!important;content:none!important}
+body .bclh .bclh-prods ul.products li.product{flex:0 0 calc((100% - 60px)/4);width:auto!important;max-width:none!important;min-width:0;float:none!important;clear:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column;background:#fff;border:0!important;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;text-align:left!important;box-shadow:none!important}
+body .bclh .bclh-prods li.product a.woocommerce-LoopProduct-link{display:flex;flex-direction:column;flex:0 0 auto;gap:6px;padding:0!important;margin:0!important;color:var(--ink)!important}
+/* la foto viene suelta (a > img) o envuelta cuando el servicio lleva etiqueta (a > div > img): las dos quedan cuadradas */
+body .bclh .bclh-prods li.product a.woocommerce-LoopProduct-link>img{display:block;flex:none;width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover;margin:0 0 10px!important;border-radius:0!important;box-shadow:none!important;background-color:var(--sk-a)}
+body .bclh .bclh-prods li.product a.woocommerce-LoopProduct-link>div{position:relative!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1/1;overflow:hidden;margin:0 0 10px!important}
+body .bclh .bclh-prods li.product a.woocommerce-LoopProduct-link>div>img{position:absolute;top:0;left:0;display:block;width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;box-shadow:none!important}
+body .bclh .bclh-prods li.product .onsale{display:none!important}
+body .bclh .bclh-prods li.product .woocommerce-loop-product__title{min-height:0!important;height:auto!important;padding:0 20px!important;font-size:17px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)!important;text-align:left!important}
+body .bclh .bclh-prods li.product .product-subtitle{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:0 20px!important;border:0!important;background:none!important;font-style:normal!important;font-size:13px!important;line-height:1.4!important;font-weight:400!important;color:var(--mute)!important;text-align:left!important}
+body .bclh .bclh-prods li.product .product-subtitle::before,body .bclh .bclh-prods li.product .product-subtitle i,body .bclh .bclh-prods li.product .product-subtitle svg{display:none!important}
+body .bclh .bclh-prods li.product .price{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:0!important;height:auto!important;margin:4px 0 0!important;padding:0 20px!important;font-size:13px!important;line-height:1.4!important;color:var(--mute)!important;text-align:left!important}
+body .bclh .bclh-prods li.product .price .ayudawp-lowest-price{display:contents}
+body .bclh .bclh-prods li.product .price .ayudawp-prefix{order:0;font-size:13px!important;color:var(--mute)!important}
+body .bclh .bclh-prods li.product .price ins{order:1;background:none!important;text-decoration:none!important}
+body .bclh .bclh-prods li.product .price del{order:2;opacity:1!important;color:var(--mute)!important}
+body .bclh .bclh-prods li.product .price span.woocommerce-Price-amount.amount{display:inline!important;margin:0!important;padding:0!important;font-size:22px!important;line-height:1.2;font-weight:700!important;color:var(--fx)!important}
+body .bclh .bclh-prods li.product .price del span.woocommerce-Price-amount.amount{font-size:14px!important;font-weight:400!important;color:var(--mute)!important}
+body .bclh .bclh-prods li.product a.button{display:flex!important;align-items:center;justify-content:center;height:44px;margin:auto 20px 20px!important;padding:0 20px!important;border-radius:980px!important;border:1px solid var(--fx)!important;background:var(--fx)!important;color:#fff!important;font-size:14px!important;line-height:1!important;font-weight:600!important;box-shadow:none!important;float:none!important;width:auto!important}
+body .bclh .bclh-prods li.product a.woocommerce-LoopProduct-link{padding-bottom:16px!important}
+body .bclh .bclh-prods li.product a.button:hover{background:var(--fx-press)!important;border-color:var(--fx-press)!important}
+body .bclh .bclh-prods li.product a.button::before,body .bclh .bclh-prods li.product a.button::after,body .bclh .bclh-prods li.product a.button i{display:none!important}
+/* etiquetas del plugin (% OFF, Nuevo, Más buscados): pastillas en lugar de cintas */
+body .bclh .bclh-prods .advanced-woo-labels{gap:6px;padding:12px!important}
+body .bclh .bclh-prods .awl-product-label{margin:0!important;font-size:12px!important;font-weight:600!important}
+body .bclh .bclh-prods .awl-label-text{padding:5px 11px!important;border-radius:980px!important;background:var(--ink)!important;color:#fff!important}
+body .bclh .bclh-prods .awl-label-id-20683 .awl-label-text{background:var(--fx)!important}
+body .bclh .bclh-prods .awl-label-after,body .bclh .bclh-prods .awl-label-before{display:none!important}
+
+/* ---------- 6. Permanente (banner con reserva en el lugar) ---------- */
+.bclh-perm .bclh-sec{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;padding-top:0;padding-bottom:0}
+.bclh-perm__img{position:relative;flex:0 1 480px;height:400px;min-height:0;align-self:flex-start;border-radius:var(--r);overflow:hidden}
+body .bclh .bclh-perm__img img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;object-fit:cover}
+.bclh-perm__box{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:24px 0 40px 56px}
+.bclh-perm__tag{font-size:14px;font-weight:600;color:var(--fx-ink)}
+.bclh-perm__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:15px;color:var(--mute)}
+.bclh-perm__price ins{order:1;background:none!important;text-decoration:none!important}
+.bclh-perm__price del{order:2;opacity:1!important}
+body .bclh .bclh-perm__price span.woocommerce-Price-amount.amount{display:inline!important;margin:0!important;padding:0!important;font-size:34px;line-height:1.1;font-weight:700;color:var(--fx)}
+body .bclh .bclh-perm__price del span.woocommerce-Price-amount.amount{font-size:17px;font-weight:400;color:var(--mute)}
+.bclh-perm__form{margin-top:6px}
+
+/* ---------- 7. Combos ---------- */
+.bclh-combos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bclh-combo{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 26px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)!important;transition:border-color .2s}
+.bclh-combo:hover{border-color:var(--fx);color:var(--ink)!important}
+.bclh-combo--top{border:2px solid var(--fx);padding:27px 25px}
+.bclh-combo__num{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.4;font-weight:600;color:var(--mute)}
+.bclh-combo__tag{padding:4px 12px;border-radius:980px;background:var(--fx-ink);color:#fff;font-size:12px;font-weight:600}
+body .bclh .bclh-combo__name{font-size:20px;line-height:1.25;font-weight:700!important;letter-spacing:-.01em!important;color:var(--ink)}
+.bclh-combo__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;line-height:1.4;color:var(--mute)}
+.bclh-combo__price ins{order:1;background:none!important;text-decoration:none!important}
+.bclh-combo__price del{order:2;opacity:1!important;color:var(--mute);font-size:14px}
+body .bclh .bclh-combo__price span.woocommerce-Price-amount.amount{display:inline!important;margin:0!important;padding:0!important;font-size:28px;line-height:1.15;font-weight:700;color:var(--fx)}
+body .bclh .bclh-combo__price del span.woocommerce-Price-amount.amount{font-size:14px;font-weight:400;color:var(--mute)}
+.bclh-combo__list{flex:1 1 auto;display:flex;flex-direction:column;gap:7px}
+body .bclh .bclh-combo__list li{position:relative;padding-left:22px!important;font-size:14px;line-height:1.4;color:#3a3a3c}
+.bclh-combo__list li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:5px;border-left:2px solid var(--fx);border-bottom:2px solid var(--fx);transform:rotate(-45deg)}
+.bclh-combo__btn{display:flex;align-items:center;justify-content:center;height:44px;margin-top:8px;border-radius:980px;border:1px solid var(--fx);font-size:14px;line-height:1;font-weight:600;color:var(--fx-ink);transition:background .2s,color .2s,border-color .2s}
+.bclh-combo--top .bclh-combo__btn,.bclh-combo:hover .bclh-combo__btn{background:var(--fx);border-color:var(--fx);color:#fff}
+
+/* ---------- 8. Reservá en 3 pasos ---------- */
+.bclh-res .bclh-sec{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 56px}
+.bclh-res__txt{flex:1 1 340px;display:flex;flex-direction:column;gap:30px}
+.bclh-steps{display:flex;flex-direction:column;gap:22px;counter-reset:paso}
+body .bclh .bclh-steps li{position:relative;display:flex;flex-direction:column;gap:2px;min-height:40px;padding-left:58px!important;counter-increment:paso}
+.bclh-steps li::before{content:counter(paso);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+body .bclh .bclh-steps strong{font-size:16px;line-height:1.35;font-weight:700!important;color:var(--ink)}
+.bclh-steps span{font-size:14px;line-height:1.5;color:var(--mute)}
+.bclh-res__card{flex:999 1 520px;min-width:0;background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:22px}
+.bclh-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.bclh-tab{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:980px;border:1px solid #c7c7cc;background:#fff;color:var(--ink)!important;font-size:14px;line-height:1;font-weight:600;transition:border-color .2s,color .2s}
+a.bclh-tab:hover{border-color:var(--fx);color:var(--fx-ink)!important}
+.bclh-tab--on{border-color:var(--fx);background:var(--fx);color:#fff!important;font-weight:700}
+
+/* ---------- 9. El salón ---------- */
+.bclh-salon{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px}
+.bclh-salon__txt{flex:1 1 360px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+body .bclh .bclh-salon__eyebrow{font-size:14px!important;line-height:1.4!important;font-weight:600;color:#ff8dba!important}
+body .bclh .bclh-salon .bclh-h2 strong{display:block}
+body .bclh .bclh-salon__p{font-size:16px!important;line-height:1.6!important;color:#d2d3d8!important;text-align:left!important}
+.bclh-salon__stats{display:flex;gap:16px;width:100%}
+body .bclh .bclh-salon__stats li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;font-size:12px;line-height:1.4;color:#b9bbc1}
+.bclh-salon__stats b{font-size:22px;line-height:1.2;font-weight:700;color:#fff}
+body .bclh .bclh-salon__addr{display:flex;align-items:center;gap:8px;font-size:14px!important;color:#e3e4e7!important}
+.bclh-salon__addr i{font-size:16px;color:#ff8dba}
+.bclh-salon__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.bclh-mas{flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:170px 170px 200px 170px;gap:10px}
+.bclh-mas>*{position:relative;display:block;border-radius:var(--r-sm);overflow:hidden}
+body .bclh .bclh-mas img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+.bclh-mas__a{grid-column:span 4;grid-row:span 2}
+.bclh-mas__b{grid-column:span 2;grid-row:span 2}
+.bclh-mas__c,.bclh-mas__d{grid-column:span 3}
+.bclh-mas__w{grid-column:span 2;color:#fff!important}
+.bclh-mas__w img{transition:transform .6s ease,opacity .35s ease}
+.bclh-mas__w:hover img{transform:scale(1.04)}
+.bclh-mas__w span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(180deg,rgba(14,15,18,0),rgba(14,15,18,.85));font-size:13px;line-height:1.3;font-weight:600;color:#fff}
+
+/* ---------- 10. Reseñas · 11. Instagram ---------- */
+.bclh-rev .bclh-sec{padding-bottom:56px}
+.bclh-rev .bclh-head{margin-bottom:14px}
+body .bclh.bclh-rev .hw-titulo{display:none!important}
+body .bclh.bclh-rev .hw-resenas{margin:0!important;padding:0!important;max-width:none!important}
+.bclh-ig .bclh-sec{padding-top:32px}
+body .bclh.bclh-ig .bclh-h2{font-size:26px!important}
+body .bclh.bclh-ig #sb_instagram{padding:0!important;width:100%!important;max-width:none!important}
+body .bclh.bclh-ig #sb_instagram #sbi_images{padding:0!important;gap:12px!important}
+body .bclh.bclh-ig #sb_instagram .sbi_photo{border-radius:var(--r-sm);overflow:hidden}
+body .bclh.bclh-ig #sb_instagram img{opacity:1!important}
+body .bclh.bclh-ig #sb_instagram .sbi_follow_btn a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px!important;margin:18px 0 0!important;border-radius:980px!important;background:var(--fx)!important;color:#fff!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
+
+/* ---------- 12. Newsletter (el formulario de Mailchimp de siempre, con otro traje) ---------- */
+.bclh-news .bclh-sec{padding-top:40px;padding-bottom:40px}
+.bclh-news__in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px}
+.bclh-news__tx{flex:0 1 auto;display:flex;flex-direction:column;gap:2px}
+body .bclh .bclh-news__tx strong{font-size:19px;line-height:1.3;font-weight:700!important;color:var(--ink)}
+.bclh-news__tx span{font-size:14px;line-height:1.4;color:var(--mute)}
+body .bclh.bclh-news #mc_embed_signup{flex:1 1 420px;min-width:0;width:auto!important;margin:0!important;padding:0!important;background:none!important;color:var(--ink)!important}
+body .bclh.bclh-news form{display:block;margin:0!important;padding:0!important;background:none!important}
+body .bclh.bclh-news #mc_embed_signup_scroll{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;width:100%!important;margin:0!important;padding:0!important}
+body .bclh.bclh-news .mc-field-group{flex:1 1 220px;display:block!important;float:none!important;width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important}
+body .bclh.bclh-news #mc_embed_signup_scroll>.clear{flex:none;display:block!important;float:none!important;width:auto!important;margin:0!important;padding:0!important}
+body .bclh.bclh-news input[type=email]{display:block;width:100%!important;height:46px!important;margin:0!important;padding:0 18px!important;border:1px solid #c7c7cc!important;border-radius:980px!important;background:#fff!important;color:var(--ink)!important;font-family:inherit!important;font-size:15px!important;box-shadow:none!important}
+body .bclh.bclh-news input[type=email]::placeholder{color:var(--mute)!important;opacity:1}
+body .bclh.bclh-news input[type=submit],body .bclh.bclh-news button[type=submit]{display:block;width:auto!important;height:46px!important;margin:0!important;padding:0 26px!important;border:1px solid var(--ink)!important;border-radius:980px!important;background:var(--ink)!important;color:#fff!important;font-family:inherit!important;font-size:15px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer;box-shadow:none!important}
+body .bclh.bclh-news input[type=submit]:hover{background:#000!important}
+body .bclh.bclh-news #mce-responses{margin:6px 0 0!important;padding:0!important;font-size:13px;color:var(--ink)}
+
+/* ---------- Modal «Medios de pago» (el de siempre) ---------- */
+/* Dos íconos que dan 404 desde hace tiempo y un sello que otro script inyecta ahí por un id repetido (#mercado-pago) */
+body.home #medios-pago img[src*="homes-korriban"],body.home #medios-pago .bcl-badge,body.home #medios-pago-mobile img[src*="homes-korriban"],body.home #medios-pago-mobile .bcl-badge{display:none!important}
+
+/* ---------- v2.1 · Huincha: la tarjeta asoma por arriba y por abajo ---------- */
+.bclh-gift{position:relative;z-index:3}
+/* Cada bloque de la portada es su propia capa en 0: así los modales del tema (z-index 3, y el del mapa en el celular vive
+   dentro del encabezado, que está en 2) y su fondo oscuro quedan siempre por arriba. La banda de datos NO, para que la
+   tarjeta de la huincha pueda asomar sobre ella. */
+.bclh{position:relative;z-index:0}
+.bclh.bclh-ben{position:static;z-index:auto}
+body .bclh .bclh-gift__card{flex:none;width:118px;height:auto;max-width:none;margin:-27px 4px -27px 0!important;transform:rotate(-5deg);filter:drop-shadow(0 10px 12px rgba(20,21,24,.3));transition:transform .25s ease}
+.bclh-gift__in:hover .bclh-gift__card{transform:rotate(-1deg) translateY(-2px)}
+
+/* ---------- v2.2 · Datos útiles: banda clara como antes, todos de dos renglones; el bloque de abajo, más cerca ---------- */
+#bcl-categorias .bclh-sec{padding-top:48px}
+body .bclh .bclh-ben__tx>strong,.bclh-ben__tx>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .bclh .bclh-ben__tx strong span{font-size:inherit;color:inherit}
+
+/* ---------- v2.1 · Reseñas: aire en la tarjeta, foto real y cartelito «Se hizo» ---------- */
+body .bclh.bclh-rev .hw-pista{list-style:none!important;margin:0!important;padding:6px 2px 12px!important;gap:16px!important;grid-auto-columns:min(340px,84vw)!important}
+body .bclh.bclh-rev .hw-tarjeta{position:relative;list-style:none!important;margin:0!important;padding:24px 24px 28px!important;gap:12px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r)!important}
+body .bclh.bclh-rev .hw-tarjeta--hizo{padding-bottom:20px!important}
+body .bclh.bclh-rev .hw-quien{gap:12px}
+body .bclh.bclh-rev .hw-quien strong{font-size:15px;line-height:1.3;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+body .bclh.bclh-rev .hw-cuando{font-size:12.5px;color:var(--mute)}
+body .bclh.bclh-rev .hw-inicial{position:relative;overflow:hidden;width:44px;height:44px;background:var(--fx-soft);color:var(--fx);font-size:16px}
+body .bclh.bclh-rev .hw-inicial img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;margin:0!important;object-fit:cover;border-radius:50%}
+body .bclh.bclh-rev .hw-texto{margin:0!important;padding:0!important;font-size:14.5px;line-height:1.55;color:#3a3a3c}
+body .bclh.bclh-rev .hw-mas{margin:0!important;padding:0!important;min-height:0!important;background:none!important;border:0!important;font-size:13.5px;font-weight:600;color:var(--fx)!important;text-decoration:none!important;text-transform:none!important;letter-spacing:0!important}
+body .bclh.bclh-rev .hw-pie{margin:0!important;font-size:13px;color:var(--mute)}
+/* v2.3 · «Se hizo …» integrado al pie de la tarjeta: sin caja, en claro, con una línea fina arriba */
+body .bclh .bclh-hizo{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important}
+body .bclh .bclh-hizo img{flex:none;width:34px;height:34px;max-width:none;margin:0 2px!important;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--fx)}
+.bclh-hizo small{font-size:13px;line-height:1.3;color:var(--mute)}
+.bclh-hizo b{margin-left:4px;font-size:14px;line-height:1.3;font-weight:700;color:var(--ink);transition:color .2s}
+.bclh-hizo:hover b{color:var(--fx)}
+
+/* ---------- v2.3 · Combos como lista de precios: el precio manda, el de efectivo al lado, el más elegido en oscuro ---------- */
+.bclh-combo{gap:0;padding:30px 28px 28px}
+.bclh-combo__tag{position:absolute;top:-13px;left:27px;padding:5px 14px;border-radius:980px;background:var(--fx);color:#fff;font-size:12px;line-height:1.3;font-weight:600}
+body .bclh .bclh-combo__name{font-size:19px}
+.bclh-pr{display:flex;flex-direction:column;margin-top:18px}
+.bclh-pr__de{font-size:13px;line-height:1.3;color:var(--mute)}
+.bclh-pr__fila{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:2px}
+.bclh-pr__now{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.bclh-pr__was{font-size:15px;line-height:1.3;color:var(--mute);text-decoration:line-through}
+.bclh-pr__cash{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:10px;font-size:14px;line-height:1.3;color:#3a3a3c}
+.bclh-pr__ef{font-weight:700;color:var(--fx)}
+.bclh-pr__chip{padding:3px 9px;border-radius:980px;background:var(--fx-soft);color:var(--fx);font-size:12px;line-height:1.3;font-weight:700;white-space:nowrap}
+.bclh-combo__inc{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.3;font-weight:600;color:var(--mute)}
+.bclh-combo__list{margin-top:12px}
+.bclh-combo__btn{margin-top:24px}
+.bclh-combo--top{padding:30px 28px 28px;border:1px solid var(--dark);background:var(--dark);color:#fff!important}
+.bclh-combo--top:hover{border-color:var(--fx);color:#fff!important}
+body .bclh .bclh-combo--top .bclh-combo__name,.bclh-combo--top .bclh-pr__now{color:#fff}
+.bclh-combo--top .bclh-pr__de,.bclh-combo--top .bclh-pr__was,.bclh-combo--top .bclh-combo__inc{color:#a9abb3}
+.bclh-combo--top .bclh-combo__inc{border-top-color:rgba(255,255,255,.14)}
+.bclh-combo--top .bclh-pr__cash{color:#d2d3d8}
+.bclh-combo--top .bclh-pr__ef{color:#ff6aa6}
+.bclh-combo--top .bclh-pr__chip{background:rgba(239,42,122,.22);color:#ff8dba}
+body .bclh .bclh-combo--top .bclh-combo__list li{color:#e3e4e7}
+
+/* ---------- v2.3 · Newsletter en oscuro (el mismo tono de la banda de marcas que sigue, con una línea fina entre las dos) ---------- */
+.bclh.bclh-news{background:#24282e;border-bottom:1px solid rgba(255,255,255,.08)}
+.bclh-news .bclh-sec{padding-top:44px;padding-bottom:44px}
+.bclh-news__in{justify-content:space-between;gap:20px 56px}
+body .bclh .bclh-news__tx strong{font-size:24px;line-height:1.2;letter-spacing:-.01em!important;color:#fff}
+.bclh-news__tx span{font-size:15px;color:#b4b6bd}
+body .bclh.bclh-news #mc_embed_signup{flex:0 1 560px;color:#fff!important}
+body .bclh.bclh-news .mc-field-group label{display:none!important}
+body .bclh.bclh-news input[type=email]{height:50px!important;border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.06)!important;color:#fff!important}
+body .bclh.bclh-news input[type=email]::placeholder{color:#a9abb3!important}
+body .bclh.bclh-news input[type=email]:focus{border-color:var(--fx)!important;outline:0!important;box-shadow:0 0 0 3px rgba(239,42,122,.35)!important}
+body .bclh.bclh-news input[type=email]:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 100px #2f343b inset!important}
+body .bclh.bclh-news input[type=submit],body .bclh.bclh-news button[type=submit]{height:50px!important;border-color:var(--fx)!important;background:var(--fx)!important}
+body .bclh.bclh-news input[type=submit]:hover,body .bclh.bclh-news button[type=submit]:hover{border-color:var(--fx-press)!important;background:var(--fx-press)!important}
+body .bclh.bclh-news #mce-responses{color:#fff}
+
+/* ---------- v2.5 · «Tu largo» en los combos ---------- */
+.bclh-largos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-12px 0 30px}
+.bclh-largos__t{margin-right:6px;font-size:13.5px;line-height:1.3;font-weight:600;color:var(--mute)}
+body .bclh .bclh-largos button{-webkit-appearance:none;appearance:none;flex:none;width:auto!important;height:38px!important;min-height:0!important;margin:0!important;padding:0 16px!important;border:1px solid #c7c7cc!important;border-radius:980px!important;background:#fff!important;color:var(--ink)!important;font-family:inherit!important;font-size:14px!important;line-height:1!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+body .bclh .bclh-largos button:hover{border-color:var(--ink)!important}
+body .bclh .bclh-largos button[aria-pressed=true]{border-color:var(--ink)!important;background:var(--ink)!important;color:#fff!important}
+body .bclh .bclh-largos button:focus-visible{outline:2px solid var(--fx);outline-offset:2px}
+.bclh-pr [hidden]{display:none!important}
+
+/* ---------- v2.5 · Barra fija «Reservar turno» (sólo celular; el HTML y el script salen del bloque HOME 2026 de functions.php) ---------- */
+#bclh-barra{display:none}
+
+/* ---------- v2.8 · Tarjetas de servicios propias (reemplazan a la tarjeta de WooCommerce en «muy pedidos») ---------- */
+.bclh-svs{display:flex;gap:20px;margin:0 -24px;padding:4px 24px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bclh-svs::-webkit-scrollbar{display:none}
+.bclh-sv{flex:0 0 calc((100% - 60px)/4);min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;padding:12px 12px 18px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)!important;transition:border-color .2s,box-shadow .2s}
+.bclh-sv:hover{border-color:#c7c7cc;box-shadow:0 10px 26px rgba(20,21,24,.08);color:var(--ink)!important}
+.bclh-sv__img{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background-color:#ececf0}
+body .bclh .bclh-sv__img img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-width:none;margin:0!important;object-fit:cover;border-radius:0!important}
+.bclh-sv__off{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:980px;background:var(--fx);color:#fff;font-size:12px;line-height:1.3;font-weight:700}
+.bclh-sv__tx{display:flex;flex-direction:column;gap:6px;padding:16px 8px 0}
+body .bclh .bclh-sv__name{font-size:17px;line-height:1.3;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)}
+.bclh-sv__desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.bclh-sv__pie{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding:16px 8px 0}
+.bclh-sv__pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
+.bclh-sv__pr small{flex:0 0 100%;font-size:12px;line-height:1.3;color:var(--mute)}
+.bclh-sv__pr b{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.bclh-sv__pr s{font-size:13px;line-height:1.3;color:var(--mute)}
+.bclh-sv__go{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid var(--fx);border-radius:980px;font-size:13.5px;line-height:1;font-weight:600;color:var(--fx);transition:background-color .2s,color .2s}
+.bclh-sv:hover .bclh-sv__go{background:var(--fx);color:#fff}
+
+/* ---------- v2.8 · Newsletter: el botón va adentro del campo, como una sola pieza ---------- */
+body .bclh.bclh-news #mc_embed_signup_scroll{flex-wrap:nowrap!important;gap:0!important;padding:4px!important;border:1px solid rgba(255,255,255,.22);border-radius:980px;background:rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
+body .bclh.bclh-news #mc_embed_signup_scroll:focus-within{border-color:var(--fx);box-shadow:0 0 0 3px rgba(239,42,122,.3)}
+body .bclh.bclh-news .mc-field-group{flex:1 1 auto!important;min-width:0}
+body .bclh.bclh-news input[type=email],body .bclh.bclh-news input[type=email]:focus{height:44px!important;padding:0 16px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body .bclh.bclh-news input[type=email]:-webkit-autofill{box-shadow:0 0 0 100px #2f343b inset!important}
+body .bclh.bclh-news input[type=submit],body .bclh.bclh-news button[type=submit]{height:44px!important;padding:0 22px!important}
+
+/* ---------- v2.4 · CLS: las filas «estiradas» de SiteOrigin nacen en -1000px y su JS las vuelve a 0 al cargar ----------
+   No se ve (el contenido no se mueve), pero el navegador lo cuenta como un salto enorme (0,67 de CLS medido el 10/11).
+   En la portada el contenedor ya ocupa todo el ancho en cualquier pantalla, así que el estado final es siempre 0: se fija de entrada. */
+body.home.siteorigin-panels-before-js .panel-layout .siteorigin-panels-stretch{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1100px){
+  .bclh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bclh-ben .bclh-sec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bclh-combos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .bclh .bclh-prods ul.products li.product{flex-basis:calc((100% - 40px)/3)}
+  .bclh-perm__box{padding-left:36px}
+}
+/* ---------- Celular ---------- */
+@media (max-width:767px){
+  .bclh{font-size:15px}
+  .bclh-sec{padding:56px 20px}
+  .bclh-wrap{padding-left:20px;padding-right:20px}
+  .bclh-head{margin-bottom:24px}
+  body .bclh .bclh-h2{font-size:27px!important}
+  body .bclh .bclh-lead{font-size:15px!important}
+  .bclh-hide-m{display:none}
+  .bclh-show-m{display:inline}
+  /* hero */
+  .bclh-hero{min-height:0}
+  .bclh-hero::before{background:linear-gradient(180deg,rgba(14,15,18,.72) 0%,rgba(14,15,18,.62) 30%,rgba(14,15,18,.95) 75%)}
+  body .bclh .bclh-hero__img{object-position:38% 50%}
+  .bclh-hero__main{gap:16px;padding-top:104px;padding-bottom:26px}
+  body .bclh .bclh-h1{font-size:min(12.4vw,52px)!important;line-height:1.02!important}
+  body .bclh .bclh-eyebrow{margin-bottom:14px;font-size:13px}
+  body .bclh .bclh-sub{font-size:16px!important}
+  .bclh-cta{width:100%;flex-direction:column;gap:10px}
+  .bclh-hero .bclh-btn{width:100%;min-height:56px}
+  .bclh-hero .bclh-btn--ghost{min-height:48px;font-size:15px}
+  .bclh-tiles{gap:8px;padding-bottom:20px}
+  .bclh-tile{padding:12px}
+  body .bclh .bclh-tile__name{font-size:14px}
+  body .bclh .bclh-tile__price span.woocommerce-Price-amount.amount{font-size:17px}
+  body .bclh .bclh-gift__in{flex-wrap:nowrap;justify-content:space-between;gap:12px;font-size:13px}
+  .bclh-gift__in>span:first-of-type{flex:1 1 auto}
+  /* datos útiles */
+  .bclh-ben .bclh-sec{padding-top:22px;padding-bottom:22px;gap:16px 12px}
+  .bclh-ben__it{gap:10px}
+  .bclh-ben__ic{width:38px;height:38px;font-size:17px}
+  body .bclh .bclh-ben__tx strong{font-size:13px}
+  .bclh-ben__tx span{font-size:12px}
+  /* tiras que se deslizan */
+  .bclh-cats,.bclh-combos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}
+  .bclh-cats::-webkit-scrollbar,.bclh-combos::-webkit-scrollbar{display:none}
+  .bclh-cat{flex:0 0 44%;max-width:230px;scroll-snap-align:start}
+  .bclh-cat__name{font-size:16px;padding:44px 14px 14px}
+  .bclh-combo{flex:0 0 78%;max-width:300px;scroll-snap-align:start;padding:24px 22px}
+  .bclh-combo--top{padding:23px 21px}
+  body .bclh .bclh-prods ul.products{gap:12px;margin:0 -20px!important;padding:4px 20px 12px!important;scroll-padding-left:20px}
+  body .bclh .bclh-prods ul.products li.product{flex-basis:70%;max-width:280px!important}
+  .bclh-arrows{display:none}
+  /* permanente */
+  .bclh-perm__img{flex-basis:100%;height:auto;min-height:0;aspect-ratio:16/10}
+  .bclh-perm__box{flex-basis:100%;padding:28px 0 0}
+  /* reservá */
+  .bclh-res__card{padding:20px}
+  .bclh-tab{flex:1 1 0;justify-content:center;padding:0 10px}
+  .bclh .bcl-bookly-lazy:has(.bcl-bookly-cargando){min-height:292px;
+    background:
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 0/80% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 40px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 40px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 104px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 104px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 168px/100% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 244px/100% 48px no-repeat}
+  /* salón */
+  .bclh-salon{gap:30px}
+  .bclh-salon__cta{width:100%}
+  .bclh-salon__cta .bclh-btn{flex:1 1 0;padding:0 12px}
+  .bclh-mas{flex-basis:100%;grid-template-rows:none;grid-auto-rows:auto;gap:8px}
+  .bclh-mas__a{grid-column:span 6;grid-row:auto;aspect-ratio:4/3}
+  .bclh-mas__b{grid-column:span 3;grid-row:auto;aspect-ratio:3/4}
+  .bclh-mas__c{grid-column:span 3;aspect-ratio:3/4}
+  .bclh-mas__d{grid-column:span 6;aspect-ratio:16/9}
+  .bclh-mas__w{aspect-ratio:1/1}
+  .bclh-mas__w span{font-size:11px;padding:20px 8px 8px}
+  .bclh-rev .bclh-sec{padding-bottom:32px}
+  .bclh-ig .bclh-sec{padding-top:24px}
+  body .bclh.bclh-ig #sb_instagram #sbi_images{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  body .bclh.bclh-ig #sb_instagram .sbi_item{width:auto!important;max-width:none!important;float:none!important;padding:0!important;margin:0!important}
+  .bclh-news .bclh-sec{padding-top:32px;padding-bottom:32px}
+}
+
+/* ---------- v2.1 · Celular ---------- */
+@media (max-width:767px){
+  body .bclh .bclh-gift__card{width:92px;margin:-22px 0 -22px -4px!important}
+  /* accesos del hero: todos de la misma altura (sin el precio tachado, que partía el renglón) */
+  body .bclh .bclh-tile__price del{display:none!important}
+  body .bclh .bclh-ben__tx>strong{font-size:12.5px}
+  #bcl-categorias .bclh-sec{padding-top:36px}
+  body .bclh.bclh-rev .hw-tarjeta{padding:20px 20px 24px!important}
+  body .bclh.bclh-rev .hw-tarjeta--hizo{padding-bottom:18px!important}
+  .bclh-combos{padding-top:16px}
+  .bclh-combo,.bclh-combo--top{padding:26px 22px 24px}
+  .bclh-pr__now{font-size:32px}
+  .bclh-news__in{gap:18px}
+  body .bclh.bclh-news #mc_embed_signup_scroll>.clear{flex:1 1 100%}
+  body .bclh.bclh-news input[type=submit],body .bclh.bclh-news button[type=submit]{width:100%!important}
+  body .bclh .bclh-news__tx strong{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bclh-gift__card,.bclh-hizo b,.bclh-combo{transition:none!important}
+}
+
+/* ---------- v2.5 · Celular ---------- */
+@media (max-width:767px){
+  .bclh-largos{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:-6px -20px 14px;padding:2px 20px 6px;scrollbar-width:none}
+  .bclh-largos::-webkit-scrollbar{display:none}
+  /* por debajo de los modales del tema (z-index 3); con un modal abierto, se va */
+  #bclh-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:2;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#1c1e22;color:#fff;box-shadow:0 -8px 24px rgba(20,21,24,.22);transform:translateY(110%);transition:transform .25s ease}
+  body.bclh-barra-on #bclh-barra{transform:none}
+  body.modal-open #bclh-barra{display:none}
+  #bclh-barra b{display:block;font-size:14px;line-height:1.25;font-weight:700;letter-spacing:0;color:#fff}
+  #bclh-barra small{display:block;font-size:12px;line-height:1.3;color:#b4b6bd}
+  #bclh-barra a{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:980px;background:#ef2a7a!important;color:#fff!important;font-size:15px;line-height:1;font-weight:600;text-decoration:none!important;white-space:nowrap}
+  body.bclh-barra-on #chat-bubble{bottom:calc(76px + env(safe-area-inset-bottom))!important;transition:bottom .25s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  #bclh-barra,body.bclh-barra-on #chat-bubble,.bclh-largos button{transition:none!important}
+}
+
+/* ---------- v2.8 · Celular ---------- */
+@media (max-width:1100px){
+  .bclh-sv{flex-basis:calc((100% - 40px)/3)}
+}
+@media (max-width:767px){
+  .bclh-svs{gap:12px;margin:0 -20px;padding:4px 20px 12px;scroll-padding-left:20px}
+  .bclh-sv{flex:0 0 72%;max-width:280px}
+  body .bclh.bclh-news #mc_embed_signup_scroll>.clear{flex:none}
+  body .bclh.bclh-news input[type=submit],body .bclh.bclh-news button[type=submit]{width:auto!important;padding:0 18px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .bclh-sv,.bclh-sv__go{transition:none!important}
+}
+
+/* ---------- v2.11 · 10/11 22:50 · bloques más juntos y skeleton de Bookly a medida ---------- */
+/* Las filas 6, 7 y 8 de SiteOrigin traían márgenes viejos (−20, +75, +70 px): franjas blancas entre bandas */
+#pl-2446>#pg-2446-6,#pl-2446>#pg-2446-7,#pl-2446>#pg-2446-8{margin-top:0!important}
+/* Permanente → Combos: menos aire entre los dos bloques blancos */
+.bclh-perm__box{padding-bottom:8px}
+#promociones .bclh-sec{padding-top:56px}
+@media (max-width:767px){#promociones .bclh-sec{padding-top:40px}}
+/* Bookly: la silueta reserva el alto real del primer paso (medido a 1440, 1100, 800 y 390 px).
+   También cubre el momento en que el cargador ya pidió Bookly pero todavía no dibujó el paso:
+   antes la caja crecía de 214 a 291 (Permanente) y a 506 px (Reservá) a la vista y Chrome lo contaba como CLS. */
+.bclh .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){position:relative;border-radius:var(--r-sm);animation:bclh-pulse 1.4s ease-in-out infinite}
+.bclh .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"]))>*{visibility:hidden;animation:bclh-ver 0s linear 8s forwards}
+@keyframes bclh-ver{to{visibility:visible}}
+/* Permanente: Bookly trae 20 px de margen arriba y 10 abajo que se escapaban de la caja (+30 px al cargar) */
+#bcl-permanente .bcl-bookly-lazy{display:flow-root}
+/* Reservá: Bookly achica y vuelve a estirar las columnas de horarios al dibujarlas (−44/+44 px); el alto queda reservado siempre */
+/* 13/11: medidos con el calendario y los horarios ya dibujados (con 506/756 la caja se achicaba 150–265 px al cargar Bookly y movía todo lo de abajo: CLS) */
+#bcl-reservar .bcl-bookly-lazy{min-height:280px}
+@media (min-width:900px) and (max-width:1279px){#bcl-reservar .bcl-bookly-lazy{min-height:356px}}
+@media (max-width:639px){#bcl-reservar .bcl-bookly-lazy{min-height:490px}}
+#bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),
+#bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){
+  min-height:321px;
+  background:
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 32px/62% 14px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 78px/18.75% 147px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 25% 78px/18.75% 147px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 50% 78px/18.75% 147px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 75% 78px/18.75% 147px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 100% 78px/18.75% 147px no-repeat,
+    linear-gradient(var(--line),var(--line)) 0 245px/100% 1px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 100% 266px/118px 36px no-repeat}
+#bcl-reservar .bcl-bookly-lazy:has(.bcl-bookly-cargando),
+#bcl-reservar .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){
+  min-height:506px;
+  background:
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 32px/70% 14px no-repeat,
+    linear-gradient(var(--sk-a),var(--sk-a)) 0 80px/46% 287px no-repeat,
+    repeating-linear-gradient(var(--sk-a) 0 32px,transparent 32px 37.5px) 65.2% 80px/22.3% 370px no-repeat,
+    repeating-linear-gradient(var(--sk-a) 0 32px,transparent 32px 37.5px) 97.4% 80px/22.3% 220px no-repeat,
+    linear-gradient(var(--line),var(--line)) 0 485px/100% 1px no-repeat}
+@media (max-width:600px){
+  #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),
+  #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){
+    min-height:654px;
+    background:
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 24px/90% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 50px/58% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 97px/48.6% 147px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 97px/48.6% 147px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 254px/48.6% 147px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 254px/48.6% 147px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 411px/48.6% 147px no-repeat,
+      linear-gradient(var(--line),var(--line)) 0 578px/100% 1px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 599px/118px 36px no-repeat}
+}
+@media (max-width:639px){
+  #bcl-reservar .bcl-bookly-lazy:has(.bcl-bookly-cargando),
+  #bcl-reservar .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){
+    min-height:756px;
+    background:
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 24px/90% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 50px/55% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 99px/200px 210px no-repeat,
+      repeating-linear-gradient(var(--sk-a) 0 32px,transparent 32px 37.5px) 5px 330px/117px 370px no-repeat,
+      repeating-linear-gradient(var(--sk-a) 0 32px,transparent 32px 37.5px) 132px 330px/117px 220px no-repeat,
+      linear-gradient(var(--line),var(--line)) 0 735px/100% 1px no-repeat}
+}
+@media (prefers-reduced-motion:reduce){.bclh .bcl-bookly-lazy{animation:none!important}}
+/* Bookly de la portada con el mismo traje que la ficha de servicio: Montserrat, opciones redondeadas,
+   horarios en píldora sin el circulito, el día como título y botones redondos */
+.bclh .bcl-bookly-lazy .bookly-form,.bclh .bcl-bookly-lazy .bookly-form button,.bclh .bcl-bookly-lazy .bookly-form input,.bclh .bcl-bookly-lazy .bookly-form select,.bclh .bcl-bookly-lazy .bookly-form textarea,.bclh .bcl-bookly-lazy .bookly-form .extra-widget-title,.bclh .bcl-bookly-lazy .bookly-form .bookly-box{font-family:Montserrat,sans-serif!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-box{font-size:15px!important;font-weight:400!important;line-height:1.45!important;color:#5f646c}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-box b{font-weight:600}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-extras-thumb{border:1.5px solid #e4e4e7!important;border-radius:14px!important;background:#fff!important;transition:border-color .2s ease,box-shadow .2s ease}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-extras-thumb:hover{border-color:#c4c4cb!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-extras-thumb.bookly-extras-selected{border-color:#ef2a7a!important;box-shadow:0 0 0 3px rgba(239,42,122,.14)}
+.bclh .bcl-bookly-lazy .bookly-form .extra-widget-title{font-size:13px;font-weight:600;color:#3a3f46}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-slot-calendar .bookly-panel-mark{border:1px solid #ececef;border-radius:14px;padding:4px 2px}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-time-step .bookly-day{background:none!important;border:0!important;color:#24282e!important;font-weight:700!important;box-shadow:none!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-time-step .bookly-hour{border:1px solid #e4e4e7!important;border-radius:999px!important;background:#fff!important;color:#24282e!important;box-shadow:none!important;transition:border-color .15s ease,color .15s ease}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-time-step .bookly-hour:hover,.bclh .bcl-bookly-lazy .bookly-form .bookly-time-step .bookly-hour:focus-visible{border-color:#ef2a7a!important;color:#ef2a7a!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-time-step .bookly-hour .bookly-hour-icon{display:none!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-nav-steps{border-top:1px solid #efeff1!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-next-step,.bclh .bcl-bookly-lazy .bookly-form .bookly-back-step,.bclh .bcl-bookly-lazy .bookly-form .bookly-go-to-cart{height:auto!important;min-height:44px;padding:11px 24px!important;border-radius:999px!important;font-size:15px!important;font-weight:700!important;line-height:1.2!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-back-step{background:#fff!important;color:#24282e!important;border:1px solid #d9d9de!important}
+.bclh .bcl-bookly-lazy .bookly-form .bookly-back-step .ladda-label{color:#24282e!important}
+.bclh .bcl-bookly-lazy .bookly-form input[type=text],.bclh .bcl-bookly-lazy .bookly-form input[type=email],.bclh .bcl-bookly-lazy .bookly-form input[type=tel],.bclh .bcl-bookly-lazy .bookly-form select,.bclh .bcl-bookly-lazy .bookly-form textarea{border:1px solid #dcdce0!important;border-radius:12px!important;min-height:44px;box-shadow:none!important}
+.bclh .bcl-bookly-lazy .bookly-form input:focus,.bclh .bcl-bookly-lazy .bookly-form select:focus,.bclh .bcl-bookly-lazy .bookly-form textarea:focus{border-color:#ef2a7a!important;box-shadow:0 0 0 3px rgba(239,42,122,.14)!important;outline:0}
+@media (prefers-reduced-motion:reduce){.bclh .bcl-bookly-lazy .bookly-form .bookly-extras-thumb,.bclh .bcl-bookly-lazy .bookly-form .bookly-hour{transition:none}}
+/* Nube de «Búsquedas principales»: medía 1888 px (la fila del tema es de 1920) y se cortaba en los bordes con palabras partidas
+   («Crea-tina», «Restau-rador»). Ahora va al ancho del contenido, sin cortar palabras y con más contraste sobre el oscuro */
+#pg-2446-12 .widget_product_tag_cloud .tagcloud{width:auto!important;max-width:1192px;margin:0 auto!important;padding:0 24px;box-sizing:border-box;-webkit-hyphens:none!important;hyphens:none!important;overflow-wrap:normal!important;line-height:1.9}
+#pg-2446-12 .widget_product_tag_cloud .tagcloud a{white-space:nowrap;margin:0 5px;color:#9a9ea6!important;transition:color .15s ease}
+#pg-2446-12 .widget_product_tag_cloud .tagcloud a:hover,#pg-2446-12 .widget_product_tag_cloud .tagcloud a:focus-visible{color:#fff!important}
+
+/* ---------- v2.12 · 10/11 23:10 · Reseñas a todo el ancho (como Apple), tarjetas más bajas y finas ---------- */
+/* La pista sale del contenedor hasta los bordes de la pantalla; la primera tarjeta sigue alineada con el título */
+#bcl-resenas{overflow-x:clip}
+#bcl-resenas .hw-pista{
+  margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+  padding:6px max(24px,calc(50vw - 596px)) 10px!important;
+  scroll-padding-inline:max(24px,calc(50vw - 596px));
+  grid-auto-columns:340px!important;gap:20px!important;align-items:start;
+  scrollbar-width:none}
+#bcl-resenas .hw-pista::-webkit-scrollbar{display:none}
+@media (max-width:767px){
+  #bcl-resenas .hw-pista{padding-left:20px!important;padding-right:20px!important;scroll-padding-inline:20px;grid-auto-columns:82%!important;gap:12px!important}
+}
+/* Tarjeta: cada una del alto de su reseña (antes todas al de la más larga), texto a 4 renglones */
+#bcl-resenas .hw-tarjeta{border:1px solid #ececef!important;border-radius:20px!important;padding:22px 22px 20px!important;gap:10px!important;box-shadow:none!important;transition:border-color .2s ease}
+#bcl-resenas .hw-tarjeta:hover{border-color:#d9d9de!important}
+#bcl-resenas .hw-quien strong{font-size:15px}
+#bcl-resenas .hw-cuando{font-size:12.5px;color:#8a8a8f}
+#bcl-resenas .hw-texto{-webkit-line-clamp:4!important;line-clamp:4;font-size:14.5px;line-height:1.55;color:#3a3a3c}
+#bcl-resenas .hw-mas{font-size:13px;margin-top:-2px}
+/* «Se hizo»: la foto del servicio con aro gris sutil (antes fucsia) */
+#bcl-resenas .bclh-hizo{border-top:1px solid #f0f0f2!important;padding-top:12px!important;margin-top:4px!important}
+#bcl-resenas .bclh-hizo img{box-shadow:0 0 0 2px #fff,0 0 0 3px #e3e3e8!important}
+#bcl-resenas .bclh-hizo small{color:#8a8a8f}
+/* Flechas: círculo blanco con borde fino y la flecha oscura; apagadas cuando no hay más */
+#bcl-resenas .hw-flecha{width:40px!important;height:40px!important;border-radius:50%!important;border:1px solid #e3e3e8!important;background:#fff!important;color:#1d1d1f!important;font-size:22px!important;line-height:1!important;opacity:1;transition:border-color .15s ease,opacity .15s ease}
+#bcl-resenas .hw-flecha:hover{border-color:#1d1d1f!important}
+#bcl-resenas .hw-flecha:disabled,#bcl-resenas .hw-flecha[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){#bcl-resenas .hw-tarjeta,#bcl-resenas .hw-flecha{transition:none}}
+#bcl-resenas .hw-flecha{display:inline-flex!important;align-items:center;justify-content:center;padding:0 0 3px!important}
+/* Permanente: aire arriba para que la foto no quede pegada a la banda gris de «Otros servicios» */
+#bcl-permanente .bclh-sec{padding-top:64px}
+@media (max-width:767px){#bcl-permanente .bclh-sec{padding-top:40px}}
+/* Permanente → Combos: más juntos (el botón «Siguiente» ya trae su propio aire abajo) */
+#promociones .bclh-sec{padding-top:24px}
+@media (max-width:767px){#promociones .bclh-sec{padding-top:24px}}
+/* Combos claros: el precio grande en el fucsia de Bucles (el oscuro «Más popular» sigue en blanco) */
+.bclh-combo:not(.bclh-combo--top) .bclh-pr__now{color:var(--fx)}
+/* Precios en fucsia también en las tarjetas del hero (sobre oscuro) y en «Otros servicios muy pedidos»; el tachado sigue gris */
+body .bclh .bclh-tile__price .woocommerce-Price-amount,body .bclh .bclh-tile__price .woocommerce-Price-amount bdi{color:var(--fx)!important}
+body .bclh .bclh-tile__price del .woocommerce-Price-amount,body .bclh .bclh-tile__price del .woocommerce-Price-amount bdi{color:inherit!important}
+body .bclh .bclh-sv__pr b{color:var(--fx)}
+/* Permanente: «Tendencia» como badge fucsia (antes texto suelto) */
+body .bclh .bclh-perm__tag{display:inline-flex!important;align-self:flex-start;align-items:center;margin:0!important;padding:5px 12px;border-radius:980px;background:var(--fx);color:#fff!important;font-size:12px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:.01em}
+/* Reseñas: se pueden arrastrar con el mouse (el loop automático y el resorte los pone el JS de la portada) */
+#bcl-resenas .hw-pista{cursor:grab}
+#bcl-resenas .hw-pista.bclh-arrastra{cursor:grabbing;user-select:none;-webkit-user-select:none}
+#bcl-resenas .hw-pista.bclh-arrastra a{pointer-events:none}
+#bcl-resenas .hw-pista img{-webkit-user-drag:none;user-select:none}
+body .bclh .bclh-perm__tag{padding:6px 13px!important}
+
+/* ---------- v2.13 · 10/11 23:30 · El salón en vivo ---------- */
+/* Datos en vivo (reemplazan 20+ / tinturas / cortes): tres columnas iguales, todo alineado a la izquierda del texto */
+.bclh-vivo{width:100%;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+body .bclh .bclh-vivo__top{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:12px!important;line-height:1!important;font-weight:600;letter-spacing:.04em;color:#ff8dba!important;visibility:hidden}
+.bclh-vivo.is-vivo .bclh-vivo__top{visibility:visible}
+.bclh-vivo__dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--fx)}
+.bclh-vivo__dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fx);animation:bclh-latido 2s ease-out infinite}
+@keyframes bclh-latido{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+.bclh-vivo__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;margin:0!important;padding:0!important;list-style:none}
+body .bclh .bclh-vivo__list li{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0!important;padding:0 0 0 14px!important;border-left:1px solid rgba(255,255,255,.14)}
+body .bclh .bclh-vivo__list li:first-child{padding-left:0!important;border-left:0}
+.bclh-vivo__list b{font-size:20px;line-height:1.2;font-weight:700;color:#fff;white-space:nowrap;transition:opacity .25s ease}
+.bclh-vivo__list b i{font-style:normal;color:#ffb400}
+.bclh-vivo__list span{min-height:2.8em;font-size:12.5px;line-height:1.4;color:#b9bbc1;transition:opacity .25s ease}
+.bclh-vivo.is-cambia .bclh-vivo__list li:first-child b,.bclh-vivo.is-cambia .bclh-vivo__list li:first-child span{opacity:0}
+@media (max-width:420px){.bclh-vivo__list{gap:12px}body .bclh .bclh-vivo__list li{padding-left:10px!important}.bclh-vivo__list b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.bclh-vivo__dot::after{animation:none}}
+/* Galería: 12 columnas; la última fila con 4 fotos más chicas (antes 3 «trabajos» con etiqueta) */
+.bclh-mas.bclh-mas--vivo{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:170px 170px 190px 118px}
+.bclh-mas--vivo .bclh-mas__a{grid-column:span 8;grid-row:span 2}
+.bclh-mas--vivo .bclh-mas__b{grid-column:span 4;grid-row:span 2}
+.bclh-mas--vivo .bclh-mas__c,.bclh-mas--vivo .bclh-mas__d{grid-column:span 6}
+.bclh-mas--vivo .bclh-mas__e{grid-column:span 3}
+/* Cambio de foto: entra encima con un fundido lento y un leve acercamiento */
+.bclh-mas--vivo [data-rota] img.bclh-rota{opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 7s cubic-bezier(.2,.7,.2,1)}
+.bclh-mas--vivo [data-rota] img.bclh-rota.bclh-rota--on{opacity:1!important;transform:scale(1)}
+@media (max-width:767px){
+  .bclh-mas.bclh-mas--vivo{grid-template-rows:none}
+  .bclh-mas--vivo .bclh-mas__a{grid-column:span 12;aspect-ratio:4/3}
+  .bclh-mas--vivo .bclh-mas__b,.bclh-mas--vivo .bclh-mas__c{grid-column:span 6;grid-row:auto;aspect-ratio:3/4}
+  .bclh-mas--vivo .bclh-mas__d{grid-column:span 12;aspect-ratio:16/9}
+  .bclh-mas--vivo .bclh-mas__e{grid-column:span 3;aspect-ratio:1/1}
+}
+
+/* ---------- v2.14 · 10/11 23:45 · Pie de la portada: marcas chicas en claro, sin nube, newsletter pegado al pie ---------- */
+/* La fila de marcas (12) pasa arriba del newsletter (11): orden visual con flex, sin tocar la página */
+#pl-2446{display:flex;flex-direction:column}
+#pl-2446>#pg-2446-12{order:1;margin-top:0!important}
+#pl-2446>#pg-2446-11{order:2}
+/* Se saca la nube de «Búsquedas principales» */
+#pg-2446-12 .widget_product_tag_cloud{display:none!important}
+/* Marcas: banda blanca y logos chicos en gris; el tema achicaba todo con zoom .75 × .7 × scale .65 */
+#pg-2446-12,#pg-2446-12>.panel-row-style{background:#fff!important}
+#pg-2446-12>.panel-row-style{border-top:1px solid #f0f0f2}
+#pg-2446-12>.panel-row-style,#pg-2446-12 .panel-widget-style{zoom:1!important}
+#pg-2446-12 .page-sponsor{scale:none!important;transform:none!important;width:auto!important}
+#pg-2446-12 .page-sponsor,#pg-2446-12 .page-sponsor .container,#pg-2446-12 .page-sponsor .row{height:auto!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-left:auto!important;margin-right:auto!important}
+#pg-2446-12 .page-sponsor .sponsor-logo{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 48px;width:100%!important;float:none!important;margin:0!important;padding:22px 24px!important}
+#pg-2446-12 .page-sponsor .sponsor-logo>*{width:auto!important;float:none!important;padding:0!important;margin:0!important}
+#pg-2446-12 .page-sponsor img{display:block!important;height:72px!important;width:auto!important;max-width:none!important;margin:-14px 0!important;filter:brightness(0);opacity:.38;transition:opacity .2s ease}
+#pg-2446-12 .page-sponsor img:hover{opacity:.7}
+@media (max-width:767px){#pg-2446-12 .page-sponsor .sponsor-logo{gap:4px 20px;padding:14px 12px!important}#pg-2446-12 .page-sponsor img{height:54px!important}}
+
+/* ---------- v2.15 · 10/11 23:55 · Modal «Medios de pago» compacto: entra entero en la pantalla (antes ~1000 px) ---------- */
+/* Encabezado bajo, logos de tarjetas al 72 %, efectivo y moneda extranjera lado a lado; si no entra, scrollea adentro */
+:is(#medios-pago,#medios-pago-mobile) .modal-dialog{max-width:560px!important;width:calc(100% - 24px)!important;margin:3vh auto!important}
+:is(#medios-pago,#medios-pago-mobile) .modal-content{max-height:94vh;display:flex!important;flex-direction:column;overflow:hidden;border-radius:20px!important;border:0!important}
+:is(#medios-pago,#medios-pago-mobile) .modal-header{flex:none;position:relative;height:auto!important;min-height:0!important;padding:16px 56px 16px 22px!important;background-size:cover!important;background-position:center 40%!important}
+:is(#medios-pago,#medios-pago-mobile) .modal-title{margin:0!important;padding:0!important;font-size:13px!important;letter-spacing:.14em}
+:is(#medios-pago,#medios-pago-mobile) .modal-header .close{position:absolute!important;right:14px;top:50%;transform:translateY(-50%);margin:0!important;padding:0!important;width:30px;height:30px;line-height:28px!important;border-radius:50%}
+:is(#medios-pago,#medios-pago-mobile) .modal-body{flex:1 1 auto;overflow-y:auto;padding:18px 22px 20px!important}
+:is(#medios-pago,#medios-pago-mobile) .payment-container{margin:0!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla{display:grid!important;grid-template-columns:1fr 1fr;gap:16px 24px}
+:is(#medios-pago,#medios-pago-mobile) section.mla>.mercado-pago{display:none!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>.credit-card,:is(#medios-pago,#medios-pago-mobile) section.mla>.debit-card,:is(#medios-pago,#medios-pago-mobile) section.mla>hr{grid-column:1/-1}
+:is(#medios-pago,#medios-pago-mobile) section.mla>hr{margin:0!important;border-color:#efeff1}
+:is(#medios-pago,#medios-pago-mobile) section.mla>article{display:flex!important;gap:12px;align-items:flex-start;margin:0!important;padding:0!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>.debit-card,:is(#medios-pago,#medios-pago-mobile) section.mla>.credit-card{height:auto!important;min-height:0!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>article>img{width:34px!important;height:34px!important;margin:0!important;flex:none}
+:is(#medios-pago,#medios-pago-mobile) .payment-method-info{margin:0!important;padding:0!important;min-width:0;flex:1}
+:is(#medios-pago,#medios-pago-mobile) .payment-method-info>*:last-child{margin-bottom:0!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>article h3{font-size:12.5px!important;line-height:1.3!important;letter-spacing:.06em;margin:0 0 8px!important;padding:0!important;font-weight:700!important;color:#24282e!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>article p{font-size:13px!important;line-height:1.45!important;margin:0!important;color:#5f646c;-webkit-hyphens:none!important;hyphens:none!important}
+:is(#medios-pago,#medios-pago-mobile) .payment-method-cards{zoom:.72;width:auto!important;margin:12px 0 4px!important;padding:0!important}
+:is(#medios-pago,#medios-pago-mobile) section.mla>.debit-card .payment-method-cards{margin-bottom:0!important}
+:is(#medios-pago,#medios-pago-mobile) .mp-badge-checkout{display:inline-flex!important;flex-direction:column;width:auto!important;padding:7px 14px!important;margin:0!important;border-radius:10px!important;font-size:12px!important;line-height:1.35!important}
+:is(#medios-pago,#medios-pago-mobile) .mp-badge-checkout *{font-size:inherit!important;line-height:inherit!important}
+:is(#medios-pago,#medios-pago-mobile) .cards-accreditation{margin:6px 0 0!important;font-size:12.5px!important}
+@media (max-width:520px){:is(#medios-pago,#medios-pago-mobile) section.mla{grid-template-columns:1fr}:is(#medios-pago,#medios-pago-mobile) .modal-body{padding:16px 16px 18px!important}}
+
+/* ===== v2.16 (10/11/2026): «abierto ahora» en El salón, texto arriba, newsletter compacto con el patrón ===== */
+.bclh-salon{align-items:flex-start}
+.bclh-salon__txt>:first-child{margin-top:0!important}
+.bclh-vivo__list b span{min-height:0;font-size:inherit;line-height:inherit;color:inherit}
+.bclh-vivo__estado b{display:inline-flex;align-items:center;gap:9px}
+.bclh-vivo__estado .bclh-vivo__dot{flex:none;width:8px;height:8px;background:#7d8089;opacity:0;transition:opacity .25s ease}
+.bclh-vivo__estado .bclh-vivo__dot::after{background:#7d8089;animation:none}
+.bclh-vivo.is-listo .bclh-vivo__estado .bclh-vivo__dot{opacity:1}
+.bclh-vivo.is-abierto .bclh-vivo__estado .bclh-vivo__dot,.bclh-vivo.is-abierto .bclh-vivo__estado .bclh-vivo__dot::after{background:#2fd47a}
+.bclh-vivo.is-abierto .bclh-vivo__estado .bclh-vivo__dot::after{animation:bclh-latido 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.bclh-vivo.is-abierto .bclh-vivo__estado .bclh-vivo__dot::after{animation:none}}
+#bcl-newsletter{position:relative;overflow:hidden;isolation:isolate}
+#bcl-newsletter::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/wp-content/uploads/2018/08/pattern_bucles_footer.svg) 0 50%/520px auto repeat;filter:invert(1);mix-blend-mode:screen;opacity:.5}
+#bcl-newsletter .bclh-sec{padding-top:20px;padding-bottom:20px}
+#bcl-newsletter .bclh-news__tx strong{font-size:18px!important;line-height:1.25!important}
+#bcl-newsletter .bclh-news__tx span{font-size:13.5px!important}
+#bcl-newsletter .bclh-news__in{justify-content:center!important;gap:48px!important}
+#bcl-newsletter #mc_embed_signup{flex:0 1 440px;max-width:440px}
+#bcl-newsletter #mc_embed_signup_scroll{padding:3px}
+#bcl-newsletter #mc_embed_signup_scroll input[type="email"],#bcl-newsletter #mc_embed_signup_scroll [type="submit"]{height:38px!important;min-height:0!important;font-size:14px!important}
+@media (max-width:768px){#bcl-newsletter .bclh-sec{padding-top:18px;padding-bottom:18px}#bcl-newsletter .bclh-news__in{gap:14px!important}#bcl-newsletter #mc_embed_signup{flex-basis:100%;max-width:none}}
+/* Hero: el fondo pasa solo (crossfade + zoom lento); textos y tiles quietos */
+.bclh-hero.bclh-hero--rota{isolation:isolate}
+.bclh-hero.bclh-hero--rota .bclh-hero__img.bclh-hero__img{opacity:0;transform:none;transition:none;z-index:-2;will-change:opacity,transform}
+.bclh-hero.bclh-hero--rota .bclh-hero__img.bclh-hero__img.is-entra{opacity:0;transform:none;transition:none}
+.bclh-hero.bclh-hero--rota .bclh-hero__img.bclh-hero__img.is-on{opacity:1;transform:scale(1.06);transition:opacity 2.2s cubic-bezier(.45,0,.25,1) .35s,transform 9.5s linear}
+.bclh-hero.bclh-hero--rota .bclh-hero__img.bclh-hero__img.is-sale{opacity:0;transform:scale(1.07);transition:opacity 2s cubic-bezier(.45,0,.25,1),transform 2.4s linear} /* v2.24: la que sale también se desvanece */
+/* v2.20: en la computadora la primera foto es la de IA «belleza en movimiento» (la persona va a la derecha) */
+@media (min-width:769px){#bcl-hero .bclh-hero__img:not(.bclh-hero__alt){object-position:72% 50%}}
+.bclh-hero__alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%)}
+@media (max-width:768px){.bclh-hero__alt{object-position:var(--pm,var(--p,50% 50%))}}
+.bclh-hero__alt--der{left:auto;right:0;width:68%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+@media (max-width:768px){.bclh-hero__alt--der{left:0;width:100%;-webkit-mask-image:none;mask-image:none}}
+/* El estado va en su renglón; abajo, 24 h y el efectivo en dos columnas */
+.bclh-vivo__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .bclh .bclh-vivo__list li.bclh-vivo__estado{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px;padding:0 0 14px!important;border-left:0;border-bottom:1px solid rgba(255,255,255,.14)}
+.bclh-vivo__estado>span{min-height:0!important;font-size:14px!important}
+.bclh-vivo__estado b{align-self:center}
+body .bclh .bclh-vivo__list li.bclh-vivo__estado+li{padding-left:0!important;border-left:0}
+/* v2.17 (11/11/2026): celular. El hero no rota y usa su propia foto (<picture> en el widget + preload por media) */
+@media (max-width:768px){#bcl-hero .bclh-hero__img:not(.bclh-hero__alt){object-position:80% 24%!important}}
+/* «Tu largo» en un renglón */
+.bclh-largos__t{white-space:nowrap}
+/* Reservá y Permanente: calendario a todo el ancho y horarios en dos columnas parejas */
+@media (max-width:639px){
+  #bcl-reservar .bookly-form .bookly-slot-calendar,#bcl-permanente .bookly-form .bookly-slot-calendar{width:100%!important;min-width:0!important;max-width:none!important;float:none!important;margin:0 0 18px!important}
+  #bcl-reservar .bookly-form .bookly-time-step,#bcl-reservar .bookly-columnizer-wrap,#bcl-permanente .bookly-form .bookly-time-step,#bcl-permanente .bookly-columnizer-wrap{width:100%!important;max-width:none!important}
+  #bcl-reservar .bookly-time-screen,#bcl-permanente .bookly-time-screen{display:flex!important;width:100%!important;gap:10px}
+  #bcl-reservar .bookly-time-screen .bookly-column,#bcl-permanente .bookly-time-screen .bookly-column{flex:1 1 0;min-width:0;margin:0!important}
+  #bcl-reservar .bookly-time-screen .bookly-column button,#bcl-permanente .bookly-time-screen .bookly-column button{width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+/* Permanente: los largos en filas compactas (ícono + nombre) en vez de tarjetas de 147 px; el esqueleto acompaña */
+@media (max-width:600px){
+  #bcl-permanente .bookly-js-extras-container{gap:10px!important}
+  #bcl-permanente .bookly-extras-thumb{display:flex!important;align-items:center;gap:10px;min-height:56px!important;height:auto!important;padding:10px 12px!important;text-align:left!important}
+  #bcl-permanente .bookly-extras-thumb img{width:30px!important;height:32px!important;margin:0!important;flex:none;object-fit:contain}
+  #bcl-permanente .bookly-extras-thumb>div{width:auto!important;margin:0!important}
+  #bcl-permanente .bookly-extras-thumb .extra-widget-title{display:block;text-align:left!important;font-size:13px!important;line-height:1.25!important}
+  #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),
+  #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){
+    min-height:413px;
+    background:
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 24px/90% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 50px/58% 14px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 105px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 105px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 171px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 171px/48.6% 56px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 0 237px/48.6% 72px no-repeat,
+      linear-gradient(var(--line),var(--line)) 0 328px/100% 1px no-repeat,
+      linear-gradient(var(--sk-a),var(--sk-a)) 100% 349px/118px 36px no-repeat}
+}
+/* El salón: la galería más corta en el celular (793 → ~650 px) */
+@media (max-width:767px){
+  .bclh-mas--vivo .bclh-mas__a{aspect-ratio:16/9}
+  .bclh-mas--vivo .bclh-mas__b,.bclh-mas--vivo .bclh-mas__c{aspect-ratio:1/1}
+  .bclh-mas--vivo .bclh-mas__d{aspect-ratio:2/1}
+}
+/* v2.18 (11/11/2026): la silueta late con opacidad (la GPU la mueve sola) en vez de correr un brillo con background-position,
+   que obligaba a repintar ~30 cajas en cada cuadro mientras las fotos de más abajo esperaban su turno.
+   En las fotos de Instagram (la foto ES el fondo) y en las de producto queda el gris quieto, sin animar. */
+.bclh-sk,.bclh-band--dark .bclh-sk,.bclh-prods li.product a.woocommerce-LoopProduct-link>div{background-image:none;animation:bclh-pulse 1.4s ease-in-out infinite}
+.bclh-prods li.product .bclh-pimg,.bclh-ig #sb_instagram .sbi_photo{animation:none}
+.bclh-sk:has(>img.bclh-in),.bclh-sk:has(>img.bclh-rota),
+.bclh-prods li.product a.woocommerce-LoopProduct-link>div:has(img.bclh-in){animation:none}
+@media (prefers-reduced-motion:reduce){.bclh-sk,.bclh-prods li.product a.woocommerce-LoopProduct-link>div{animation:none!important}}
+/* v2.21 (11/11/2026): pie rearmado. Logos de las marcas arriba de los links del pie; newsletter pegado a las reseñas de Google */
+#colophon .footer-links .bclh-logos-pie{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 48px;width:100%!important;float:none!important;margin:0 0 10px!important;padding:24px 24px 10px!important;border-top:1px solid #e9e9ec}
+#colophon .bclh-logos-pie>*{width:auto!important;float:none!important;padding:0!important;margin:0!important}
+#colophon .bclh-logos-pie img{display:block!important;height:72px!important;width:auto!important;max-width:none!important;margin:-14px 0!important;filter:brightness(0);opacity:.38;transition:opacity .2s ease}
+#colophon .bclh-logos-pie img:hover{opacity:.7}
+#colophon .bclh-news-pie{margin:0!important}
+#colophon .bclh-news-pie+.google-reviews>.hwb{margin-top:0!important}
+@media (max-width:767px){#colophon .footer-links .bclh-logos-pie{gap:4px 20px;padding:16px 12px 6px!important}#colophon .bclh-logos-pie img{height:54px!important}}
+
+/* ===== v2.25 · Reservá en 3 pasos: pastillas con los servicios más pedidos y su calendario (radios + CSS, sin JS) ===== */
+.bclh-rr{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.bclh-res__card{position:relative}
+.bclh-res label.bclh-tab{cursor:pointer;user-select:none;margin:0}
+.bclh-res label.bclh-tab:hover{border-color:var(--fx);color:var(--fx-ink)!important}
+#bclh-r-corte:checked~.bclh-tabs label[for=bclh-r-corte],
+#bclh-r-perm:checked~.bclh-tabs label[for=bclh-r-perm],
+#bclh-r-color:checked~.bclh-tabs label[for=bclh-r-color],
+#bclh-r-bala:checked~.bclh-tabs label[for=bclh-r-bala],
+#bclh-r-alis:checked~.bclh-tabs label[for=bclh-r-alis],
+#bclh-r-manos:checked~.bclh-tabs label[for=bclh-r-manos],
+#bclh-r-semi:checked~.bclh-tabs label[for=bclh-r-semi],
+#bclh-r-otro:checked~.bclh-tabs label[for=bclh-r-otro]{border-color:var(--fx);background:var(--fx);color:#fff!important;font-weight:700}
+#bclh-r-corte:focus-visible~.bclh-tabs label[for=bclh-r-corte],
+#bclh-r-perm:focus-visible~.bclh-tabs label[for=bclh-r-perm],
+#bclh-r-color:focus-visible~.bclh-tabs label[for=bclh-r-color],
+#bclh-r-bala:focus-visible~.bclh-tabs label[for=bclh-r-bala],
+#bclh-r-alis:focus-visible~.bclh-tabs label[for=bclh-r-alis],
+#bclh-r-manos:focus-visible~.bclh-tabs label[for=bclh-r-manos],
+#bclh-r-semi:focus-visible~.bclh-tabs label[for=bclh-r-semi],
+#bclh-r-otro:focus-visible~.bclh-tabs label[for=bclh-r-otro]{outline:2px solid var(--fx);outline-offset:2px}
+.bclh-res__pan{display:none}
+#bclh-r-corte:checked~.bclh-res__pan[data-r=corte],
+#bclh-r-perm:checked~.bclh-res__pan[data-r=perm],
+#bclh-r-color:checked~.bclh-res__pan[data-r=color],
+#bclh-r-bala:checked~.bclh-res__pan[data-r=bala],
+#bclh-r-alis:checked~.bclh-res__pan[data-r=alis],
+#bclh-r-manos:checked~.bclh-res__pan[data-r=manos],
+#bclh-r-semi:checked~.bclh-res__pan[data-r=semi],
+#bclh-r-otro:checked~.bclh-res__pan[data-r=otro]{display:block}
+.bclh-res__info{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5c6068}
+.bclh-res__info strong{color:#1d1f23}
+.bclh-res__info .woocommerce-Price-amount{font-weight:700;color:#1d1f23}
+.bclh-res__info del .woocommerce-Price-amount{font-weight:400;color:#9a9ea6}
+.bclh-res__info ins{text-decoration:none}
+.bclh-res__info a{color:var(--fx-ink)!important;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:767px){
+.bclh-res .bclh-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 2px;-webkit-overflow-scrolling:touch}
+.bclh-res .bclh-tabs::-webkit-scrollbar{display:none}
+.bclh-res .bclh-tab{flex:0 0 auto;padding:0 18px;height:40px}
+}
+/* Bordes que no cerraban abajo (12/11/2026): «.textwidget a{border-bottom:none}» del tema (bucles-custom-css.css) les ganaba a las piezas de la portada que son links dentro de un widget de texto. Se vuelve a declarar el borde con más peso, en el mismo orden (hover incluido). «Hizo» no va: sólo lleva línea arriba. */
+body .textwidget a.bclh-btn{border:1px solid var(--fx)}
+body .textwidget a.bclh-btn:hover{border-color:var(--fx-press)}
+body .textwidget a.bclh-btn--line{border-color:var(--ink)}
+body .textwidget a.bclh-btn--line:hover{border-color:var(--ink)}
+body .textwidget a.bclh-btn--white{border-color:#fff}
+body .textwidget a.bclh-btn--white:hover{border-color:#e9e9ee}
+body .textwidget a.bclh-btn--ghost{border-color:rgba(255,255,255,.85)}
+body .textwidget a.bclh-btn--ghost:hover{border-color:#fff}
+body .textwidget a.bclh-tile{border:1px solid rgba(255,255,255,.24)}
+body .textwidget a.bclh-tile:hover{border-color:#ff8dba}
+body .textwidget a.bclh-combo{border:1px solid var(--line)}
+body .textwidget a.bclh-combo:hover{border-color:var(--fx)}
+body .textwidget a.bclh-combo--top{border:1px solid var(--dark)}
+body .textwidget a.bclh-combo--top:hover{border-color:var(--fx)}
+body .textwidget a.bclh-sv{border:1px solid var(--line)}
+body .textwidget a.bclh-sv:hover{border-color:#c7c7cc}
+
+/* 13/11: el esqueleto de «Reservá en 3 pasos» del alto real del calendario con horarios (antes 506/756 px: al cargar Bookly la caja se achicaba 150–265 px y movía todo lo de abajo, CLS) */
+html body #bcl-reservar .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-reservar .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:280px}
+@media (min-width:900px) and (max-width:1279px){html body #bcl-reservar .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-reservar .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:356px}}
+@media (max-width:639px){html body #bcl-reservar .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-reservar .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:490px}}
+/* …y el mismo piso mientras Bookly dibuja los horarios (los achica y los vuelve a estirar ~108 px en el celular) */
+html body #bcl-reservar .bcl-bookly-lazy:has(.bookly-time-step){min-height:280px!important}
+@media (min-width:900px) and (max-width:1279px){html body #bcl-reservar .bcl-bookly-lazy:has(.bookly-time-step){min-height:356px!important}}
+@media (max-width:639px){html body #bcl-reservar .bcl-bookly-lazy:has(.bookly-time-step){min-height:490px!important}}
+/* 13/11: el esqueleto de Permanente del alto real de los largos ya cargados (medido por ancho; entre 1000 y 1099 px los largos bajan a otra fila: +171 px) */
+html body #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:336px}
+@media (min-width:900px) and (max-width:999px){html body #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:314px}}
+@media (min-width:1000px) and (max-width:1099px){html body #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:493px}}
+@media (max-width:600px){html body #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:377px}}
+@media (max-width:399px){html body #bcl-permanente .bcl-bookly-lazy:has(.bcl-bookly-cargando),html body #bcl-permanente .bcl-bookly-lazy[data-bcl-state]:not(:has([class*="-step"])){min-height:414px}}

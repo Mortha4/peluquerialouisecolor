@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#27242b">
+  <meta name="description" content="LOUISE COLOR'S · Color, cuidado y estilo en un espacio pensado para vos.">
+  <title>LOUISE COLOR'S | Color, cuidado y estilo</title>
+  <link rel="icon" href="frontend/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="frontend/assets/images/hero-color1.webp" fetchpriority="low">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="frontend/styles/main.css">
+  <script src="frontend/scripts/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header" id="inicio">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio" aria-label="Louise Color's, inicio"><img src="frontend/assets/logos/louise-colors.svg" alt="Louise Color's"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a><a href="#nosotras">El salón</a><a href="#experiencias">Experiencias</a><a href="#contacto">Contacto</a>
+        <a class="nav-cta" href="#turnos">Reservá tu turno <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image hero-image--color is-active" src="frontend/assets/images/hero-color.webp" alt="" aria-hidden="true" fetchpriority="high">
+      <img class="hero-image hero-image--color-alt" src="frontend/assets/images/hero-color1.webp" alt="" aria-hidden="true" fetchpriority="low">
+      <div class="hero-shade"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow eyebrow-light"><span></span> COLOR · CUIDADO · ESTILO</p>
+        <h1 id="hero-title">Tu color.<br><em>Tu esencia.</em></h1>
+        <p class="hero-copy">Un espacio para renovarte, disfrutar el proceso y llevarte un cabello que se siente tan bien como se ve.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#turnos">Encontrá tu próximo look <span>↗</span></a><a class="text-link light" href="#servicios">Descubrí nuestros servicios <span>↓</span></a></div>
+      </div>
+      <div class="hero-note"><span>01</span><i></i> Belleza en cada detalle</div>
+      <a class="scroll-cue" href="#bienvenida" aria-label="Desplazarse hacia abajo"><span></span></a>
+    </section>
+
+    <section class="intro section-pad" id="bienvenida">
+      <div class="wrap intro-grid">
+        <div class="section-heading"><p class="eyebrow"><span></span> BIENVENIDA A LOUISE</p><h2>La belleza de<br><em>sentirte vos.</em></h2></div>
+        <div class="intro-copy"><p class="lead">Creemos que un gran cambio empieza con una buena conversación.</p><p>Escuchamos lo que buscás, cuidamos la salud de tu pelo y creamos un resultado a tu medida. Coloristas apasionadas, productos profesionales y un momento para vos.</p><a class="text-link" href="#nosotras">Conocé nuestro espacio <span>↗</span></a></div>
+        <div class="intro-photo"><img src="frontend/assets/images/salon.webp" alt="Un espacio luminoso y cuidado para disfrutar tu visita" loading="lazy"><span class="photo-caption">Un momento para vos</span></div>
+        <div class="intro-stamp"><span>LC</span><small>COLOR<br>STUDIO</small></div>
+      </div>
+    </section>
+
+    <section class="services section-pad" id="servicios">
+      <div class="wrap">
+        <div class="section-heading centered"><p class="eyebrow"><span></span> NUESTRO UNIVERSO</p><h2>Un look que <em>habla de vos.</em></h2><p>Asesoramiento experto y técnicas actuales para realzar tu estilo.</p></div>
+        <div class="service-grid">
+          <a class="service-card service-feature" href="#turnos"><img src="frontend/assets/images/balayage.webp" alt="Balayage en tonos miel" loading="lazy"><span class="card-number">01 / COLOR</span><span class="service-info"><span><strong>Color & balayage</strong><small>Dimensión, luz y tonos a tu medida</small></span><b aria-hidden="true">↗</b></span></a>
+          <a class="service-card" href="#turnos"><img src="frontend/assets/images/mechas-doradas.webp" alt="Mechas doradas con brillo" loading="lazy"><span class="card-number">02 / ILUMINACIÓN</span><span class="service-info"><span><strong>Mechas & iluminación</strong><small>Un brillo que se siente natural</small></span><b aria-hidden="true">↗</b></span></a>
+          <a class="service-card" href="#turnos"><img src="frontend/assets/images/alisado.webp" alt="Cabello con terminación pulida" loading="lazy"><span class="card-number">03 / CUIDADO</span><span class="service-info"><span><strong>Tratamientos</strong><small>Fuerza, suavidad y movimiento</small></span><b aria-hidden="true">↗</b></span></a>
+        </div>
+        <div class="center-action"><a class="button button-outline" href="#turnos">Ver todos los servicios <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="process section-pad" id="nosotras">
+      <div class="wrap process-grid"><div class="process-photo"><img src="frontend/assets/images/tratamiento.webp" alt="Cuidado profesional durante un tratamiento capilar" loading="lazy"><div class="photo-badge"><span>LOUISE</span><b>COLOR'S</b><small>BEAUTY STUDIO</small></div></div>
+        <div class="process-copy"><p class="eyebrow"><span></span> NUESTRA FORMA DE HACER</p><h2>Tu pelo en buenas <em>manos.</em></h2><p class="lead">La técnica importa. También importa cómo te sentís durante todo el proceso.</p><div class="steps"><article><span>01</span><div><h3>Te escuchamos</h3><p>Conversamos sobre tu estilo, tus hábitos y lo que querés lograr.</p></div></article><article><span>02</span><div><h3>Lo diseñamos juntas</h3><p>Te proponemos un plan personalizado, con tiempos y cuidados claros.</p></div></article><article><span>03</span><div><h3>Disfrutás el resultado</h3><p>Te acompañamos también con tips sencillos para cuidar tu color en casa.</p></div></article></div><a class="text-link" href="#turnos">Agendá una asesoría <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="quote-band"><div class="wrap quote-inner"><span class="quote-mark">“</span><blockquote>Un buen color no te cambia.<br><em>Te devuelve a vos.</em></blockquote><p>— LOUISE COLOR'S</p></div></section>
+
+    <section class="booking section-pad" id="turnos"><div class="wrap booking-grid"><div><p class="eyebrow eyebrow-light"><span></span> TU MOMENTO EMPIEZA ACÁ</p><h2>¿Lista para<br><em>brillar?</em></h2><p>Escribinos y coordinamos tu visita. Te ayudamos a encontrar el servicio ideal para vos.</p></div><div class="booking-card"><span class="booking-icon">✳</span><p>Reservas y consultas</p><h3>Hablemos de<br>tu próximo look.</h3><a class="button button-gold" href="https://www.instagram.com/louisecolorspeluqueria/" target="_blank" rel="noopener">Consultanos por Instagram <span>↗</span></a><small>Para turnos por WhatsApp, agregaremos el número oficial cuando esté disponible.</small></div></div></section>
+
+    <section class="gallery section-pad" id="experiencias"><div class="wrap"><div class="section-heading gallery-heading"><div><p class="eyebrow"><span></span> INSPIRACIÓN REAL</p><h2>Color para <em>vivirlo.</em></h2></div><a class="text-link" href="#contacto">Seguinos en Instagram <span>↗</span></a></div><div class="gallery-grid"><figure><img src="frontend/assets/images/balayage.webp" alt="Balayage cálido" loading="lazy"><figcaption>Balayage miel</figcaption></figure><figure><img src="frontend/assets/images/manicuria.webp" alt="Detalle de manicura en tonos nude" loading="lazy"><figcaption>Detalles que enamoran</figcaption></figure><figure><img src="frontend/assets/images/mechas-doradas.webp" alt="Mechas doradas" loading="lazy"><figcaption>Luz dorada</figcaption></figure></div></div></section>
+  </main>
+
+  <footer class="site-footer" id="contacto"><div class="wrap footer-main"><div class="footer-brand"><img src="frontend/assets/logos/louise-colors.svg" alt="Louise Color's"><p>Color, cuidado y estilo.<br>Un espacio para volver a vos.</p></div><div><h2>Encontranos</h2><p>Dirección pendiente de confirmar<br>Buenos Aires, Argentina</p></div><div><h2>Escribinos</h2><p>WhatsApp: número pendiente<br><a href="https://www.instagram.com/louisecolorspeluqueria/" target="_blank" rel="noopener">@louisecolorspeluqueria ↗</a></p></div><div class="footer-book"><p>Un nuevo look te espera.</p><a class="button button-gold" href="#turnos">Reservá tu turno <span>↗</span></a></div></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> LOUISE COLOR'S</span><span>Hecho con cuidado <i>✳</i></span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
