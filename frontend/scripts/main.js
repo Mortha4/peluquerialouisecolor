@@ -4,6 +4,7 @@
   const nav = document.querySelector('.primary-nav');
   const year = document.querySelector('#year');
   const heroSlides = [...document.querySelectorAll('.hero-image')];
+  const tiltCards = [...document.querySelectorAll('.service-card[data-tilt]')];
 
   const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
   syncHeader();
@@ -21,6 +22,32 @@
     nav.classList.remove('is-open');
   }));
   if (year) year.textContent = new Date().getFullYear();
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tiltCards.forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateX = (0.5 - y) * 16;
+        const rotateY = (x - 0.5) * 16;
+
+        card.style.setProperty('--tilt-x', `${rotateX}deg`);
+        card.style.setProperty('--tilt-y', `${rotateY}deg`);
+        card.style.setProperty('--pointer-x', `${x * 100}%`);
+        card.style.setProperty('--pointer-y', `${y * 100}%`);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+        card.style.removeProperty('--pointer-x');
+        card.style.removeProperty('--pointer-y');
+      });
+    });
+  }
 
   if (heroSlides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let activeSlide = heroSlides.findIndex((slide) => slide.classList.contains('is-active'));
