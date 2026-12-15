@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Catálogo de productos OLAPLEX para el cuidado capilar.">
+  <meta name="api-base-url" content="">
+  <title>Productos | LOUISE COLOR'S</title>
+  <link rel="icon" href="../frontend/assets/icons/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../frontend/styles/main.css">
+  <link rel="stylesheet" href="../frontend/styles/products.css">
+  <script src="../frontend/scripts/main.js" defer></script>
+  <script src="../frontend/scripts/products-api.js" defer></script>
+  <script src="../frontend/scripts/products.js" defer></script>
+</head>
+<body class="products-page">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header products-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../" aria-label="Louise Color's, inicio"><img src="../frontend/assets/logos/louise-colors-mark-on-light.png" alt="Louise Color's"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="../#servicios">Servicios</a><a href="./" aria-current="page">Productos</a><a href="../#nosotras">El salón</a><a href="../#experiencias">Experiencias</a><a href="../#contacto">Contacto</a>
+        <a class="nav-cta" href="../#turnos">Reservá tu turno <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="catalog-main">
+    <div class="catalog-wrap">
+      <header class="catalog-heading">
+        <p class="catalog-eyebrow">LOUISE COLOR'S · CUIDADO CAPILAR</p>
+        <h1 id="catalog-title">Productos</h1>
+        <p>Catálogo de productos para el cuidado del cabello.</p>
+      </header>
+
+      <section class="catalog-controls" aria-label="Buscar y filtrar productos">
+        <label class="catalog-search">
+          <span>Buscar por nombre</span>
+          <input id="product-search" type="search" placeholder="Ej.: shampoo, sérum..." autocomplete="off">
+        </label>
+        <label>
+          <span>Categoría</span>
+          <select id="category-filter">
+            <option value="">Todas las categorías</option>
+          </select>
+        </label>
+        <label>
+          <span>Marca</span>
+          <select id="brand-filter">
+            <option value="">Todas las marcas</option>
+          </select>
+        </label>
+        <label>
+          <span>Ordenar</span>
+          <select id="product-sort">
+            <option value="">Orden recomendado</option>
+            <option value="precio_asc">Precio: menor a mayor</option>
+            <option value="precio_desc">Precio: mayor a menor</option>
+            <option value="nombre_asc">Nombre: A-Z</option>
+          </select>
+        </label>
+      </section>
+      <p class="catalog-help" id="price-help">La ordenación por precio estará disponible cuando se carguen precios reales.</p>
+      <p class="catalog-count" id="product-count" aria-live="polite"></p>
+      <section id="product-view" aria-labelledby="catalog-title"></section>
+      <nav class="catalog-pagination" id="product-pagination" aria-label="Paginación del catálogo" hidden></nav>
+    </div>
+  </main>
+
+  <footer class="products-footer">
+    <a href="../">Volver a LOUISE COLOR'S</a>
+  </footer>
+</body>
+</html>

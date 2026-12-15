@@ -1,0 +1,14 @@
+{
+  "name": "louise-colors-catalog-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the Louise Color's hair-care product catalog",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed/run.js",
+    "test": "node --test"
+  }
+}
